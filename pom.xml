@@ -405,24 +405,48 @@
       <artifactId>spring-boot-properties-migrator</artifactId>
       <scope>runtime</scope>
     </dependency>
+
+    <!-- snykjp private wrapper packages, served from Artifactory snykjp-maven-releases -->
+    <dependency>
+      <groupId>com.snykjp.wrappers</groupId>
+      <artifactId>snykjp-json-wrapper</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.snykjp.wrappers</groupId>
+      <artifactId>snykjp-http-wrapper</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.snykjp.wrappers</groupId>
+      <artifactId>snykjp-crypto-wrapper</artifactId>
+      <version>1.0.0</version>
+    </dependency>
   </dependencies>
 
+  <!-- snykjp eval: all resolution goes through the Artifactory virtual repo -->
   <repositories>
     <repository>
+      <id>snykjp-public</id>
+      <url>http://localhost:8082/artifactory/snykjp-maven-public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-      <id>central</id>
-      <url>https://repo.maven.apache.org/maven2</url>
     </repository>
   </repositories>
   <pluginRepositories>
     <pluginRepository>
+      <id>snykjp-public</id>
+      <url>http://localhost:8082/artifactory/snykjp-maven-public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-      <id>central</id>
-      <url>https://repo.maven.apache.org/maven2</url>
     </pluginRepository>
   </pluginRepositories>
 
